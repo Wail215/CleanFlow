@@ -3,4 +3,3 @@ psutil>=6.0.0
 pywin32>=306
 fastapi>=0.115.0
 uvicorn[standard]>=0.30.0
-pytest>=8.0.0

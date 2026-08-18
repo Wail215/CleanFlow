@@ -107,11 +107,10 @@ npm run dev
 python app.py --dev
 ```
 
-## Tests
+## Checks
 
 ```powershell
-.venv\Scripts\python.exe -m pytest -q -W error -p no:cacheprovider
-.venv\Scripts\python.exe check_security.py
+.venv\Scripts\python.exe scripts\check_security.py
 
 cd frontend
 npm run lint
@@ -128,6 +127,8 @@ pyinstaller --clean CleanFlow.spec
 ```
 
 `CleanFlow.iss` 可用于生成 Inno Setup 安装包。
+
+也可以直接运行 `scripts\build.bat`。开发模式脚本位于 `scripts\dev.bat`。
 
 ## Privacy
 

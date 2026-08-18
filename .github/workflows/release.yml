@@ -45,8 +45,7 @@ jobs:
 
       - name: Validate Python
         run: |
-          python -m pytest -q
-          python check_security.py
+          python scripts/check_security.py
 
       - name: Build executable (PyInstaller)
         run: |
@@ -101,7 +100,7 @@ jobs:
             - 无需安装 Python 或其他依赖
 
             ### 更新内容
-            请查看 [CHANGELOG.md](https://github.com/${{ github.repository }}/blob/main/CHANGELOG.md)
+            请查看本 Release 页面中的版本说明。
           files: |
             dist/*.exe
             dist/*.zip

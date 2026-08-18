@@ -29,7 +29,7 @@ if not exist "frontend\dist\index.html" (
 
 REM 运行安全检查
 echo [检查] 运行安全检查...
-.venv\Scripts\python.exe check_security.py
+.venv\Scripts\python.exe scripts\check_security.py
 if errorlevel 1 (
     echo.
     echo [错误] 安全检查失败，请修复问题后重试

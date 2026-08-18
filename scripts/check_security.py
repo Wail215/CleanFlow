@@ -7,6 +7,8 @@ import os
 import sys
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parents[1]
+
 
 def _configure_console():
     """Keep diagnostics printable on legacy Windows code pages."""
@@ -121,6 +123,7 @@ def check_permissions():
 
 
 def main():
+    os.chdir(ROOT)
     _configure_console()
     print("=" * 60)
     print("CleanFlow 安全检查")

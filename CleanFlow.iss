@@ -1,7 +1,7 @@
 ﻿#define MyAppName "CleanFlow"
 #define MyAppVersion "1.0.0"
 #define MyAppPublisher "CleanFlow"
-#define MyAppURL "https://github.com/CleanFlow-app/CleanFlow"
+#define MyAppURL "https://github.com/Wail215/CleanFlow"
 #define MyAppExeName "CleanFlow.exe"
 
 [Setup]
