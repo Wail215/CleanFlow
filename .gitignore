@@ -1,0 +1,40 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+.coverage
+
+# Build outputs
+build/
+dist/
+*.spec
+!CleanFlow.spec
+*.exe
+*.msi
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Logs
+logs/
+*.log
+
+# Config (keep example, ignore actual)
+config.py
+*.local.py
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~

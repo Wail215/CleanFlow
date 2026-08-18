@@ -1,0 +1,111 @@
+name: Build & Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version (e.g. v1.0.0)'
+        required: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pyinstaller
+
+      - name: Build frontend
+        run: |
+          cd frontend
+          npm ci
+          npm run lint
+          npm run build
+
+      - name: Validate Python
+        run: |
+          python -m pytest -q
+          python check_security.py
+
+      - name: Build executable (PyInstaller)
+        run: |
+          pyinstaller CleanFlow.spec
+
+      - name: Get version
+        id: version
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "version=${{ github.event.inputs.version }}" >> $GITHUB_OUTPUT
+          else
+            echo "version=${GITHUB_REF#refs/tags/}" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Create portable zip
+        run: |
+          Compress-Archive -Path dist\CleanFlow.exe -DestinationPath dist\CleanFlow-${{ steps.version.outputs.version }}-Portable.zip
+        shell: pwsh
+
+      - name: Build installer (Inno Setup)
+        run: |
+          if (Test-Path "C:\Program Files (x86)\Inno Setup 6\ISCC.exe") {
+            & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" CleanFlow.iss
+          } else {
+            Write-Host "Inno Setup not found, skipping installer build"
+          }
+        shell: pwsh
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: CleanFlow-${{ steps.version.outputs.version }}
+          path: |
+            dist/*.exe
+            dist/*.zip
+          retention-days: 30
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: CleanFlow ${{ steps.version.outputs.version }}
+          body: |
+            ## CleanFlow ${{ steps.version.outputs.version }}
+
+            ### 下载
+            - **安装版** (`CleanFlow-Setup.exe`) — 推荐，自动创建快捷方式
+            - **便携版** (`CleanFlow-Portable.zip`) — 解压即用，无需安装
+
+            ### 系统要求
+            - Windows 10 / Windows 11
+            - 无需安装 Python 或其他依赖
+
+            ### 更新内容
+            请查看 [CHANGELOG.md](https://github.com/${{ github.repository }}/blob/main/CHANGELOG.md)
+          files: |
+            dist/*.exe
+            dist/*.zip
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

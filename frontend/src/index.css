@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  color-scheme: light;
+  --app-accent: #1d63ed;
+  --app-accent-strong: #0f4fd6;
+  --app-accent-soft: #eaf2ff;
+  --app-ink: #142033;
+  --app-muted: #6f7f96;
+  --app-line: rgba(29, 74, 169, 0.12);
+  --app-panel: #ffffff;
+  --app-panel-soft: #f7faff;
+  --app-bg: #eef1f4;
+  --sidebar-width: 220px;
+}
+
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--app-bg);
+  color: var(--app-ink);
+  font-family: "Segoe UI", "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+#root {
+  isolation: isolate;
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(20,32,51,0.22); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(20,32,51,0.34); }
