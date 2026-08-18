@@ -77,10 +77,6 @@ def _find_timeline_dbs(local: str) -> list[str]:
     return paths
 
 
-# 闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾
-# 闁归潧浼庨柨娑欑煯閸欏﹦绮诲Δ鈧幃鍥⒕閹邦喗銇勯悷鑸海閻?
-# 闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾
-
 def scan_privacy() -> list[dict]:
     """Scan privacy items and return cleanable entries."""
     items = []
@@ -113,7 +109,7 @@ def _estimate_size(target: dict) -> int:
                         total += os.path.getsize(os.path.join(root, f))
                     except OSError:
                         pass
-    # 婵炲鍔岄崬鐣屾偘閵娧嗩潶闁搞劌顑戠槐鐗堝閹殿喚鏆柡澶涚磿濞蹭即寮?* 妤犵偛鍟垮搴㈠緞瑜嶉惃?
+
     if target.get("type") in ("registry", "registry_tree") and not total:
         total = _estimate_registry_size(target.get("registry", []))
     return total
@@ -126,7 +122,7 @@ def _estimate_registry_size(entries: list[dict]) -> int:
         try:
             key = winreg.OpenKey(entry["hive"], entry["path"], access=winreg.KEY_READ)
             info = winreg.QueryInfoKey(key)
-            count += info[0] + info[1]  # 閻庢稒鍔欓弫顓㈠极?+ 闁稿﹤鍚嬮弳?
+            count += info[0] + info[1]
             winreg.CloseKey(key)
         except OSError:
             pass
@@ -167,7 +163,7 @@ def _privacy_targets() -> list[dict]:
                 {
                     "hive": winreg.HKEY_CURRENT_USER,
                     "path": r"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\RunMRU",
-                    "action": "clear_values",  # 婵炴挸鎳愰埞鏍箥閳ь剟寮垫径濞惧亾闂傚绋诲ǎ鍥ㄧ箘閺嗏偓闂?
+                    "action": "clear_values",
                 }
             ],
             "risk": "low",
@@ -230,7 +226,7 @@ def _privacy_targets() -> list[dict]:
             "name_zh": "Saved Network Credentials",
             "name_en": "Saved Network Credentials",
             "paths": [],
-            "type": "info_only",  # 闁告瑧娼旂紒鈧悮瀵哥闁活潿鍔嶉崺娑㈠箥鐎ｎ亜袟闁瑰灝绉崇紞?
+            "type": "info_only",
             "risk": "high",
         },
         {
@@ -259,7 +255,7 @@ def _privacy_targets() -> list[dict]:
             "type": "dir",
             "risk": "low",
         },
-        # 闁冲厜鍋撻柍鍏夊亾 濞寸姰鍎扮粭鍛▔閻戞ɑ鐓€濠⒀呭仧濞?Windows 婵炶尪顕ф慨鈺呮儉閺団剝濮?闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾
+
         {
             "id": "shellbags",
             "name_zh": "Folder Access History (Shellbags)",
@@ -451,7 +447,7 @@ def _privacy_targets() -> list[dict]:
             "extensions": [".dat"],
             "risk": "high",
         },
-        # 闁冲厜鍋撻柍鍏夊亾 Amcache闁挎稒姘ㄩ埢鍏兼償韫囨柨鈷旈悶娑樼灱濡梹娼婚惂鍝ョ婵?AppCompatCache 闁哄洨顥愮紓浣告４缁辨岸鍩為埀顒勫煘閳ь剟鍩為埀顒勫煘閳ь剟鍩為埀顒勫煘閳ь剟鍩為埀顒勫煘閳ь剟鍩為埀顒勫煘閳ь剟鍩為埀顒勫煘閳?
+
         {
             "id": "amcache",
             "name_zh": "Program Execution History (Amcache)",
@@ -460,10 +456,10 @@ def _privacy_targets() -> list[dict]:
                 os.path.join(os.environ.get("WINDIR", "C:\\Windows"),
                              "AppCompat", "Programs", "Amcache.hve"),
             ],
-            "type": "info_only",   # 闁告瑩鏁嶇仦鍓ь伕闂傚嫨鍊濆〒鍓佹啺娴ｇ懓绲归柡?缂侇垵宕电划娲煂瀹ュ懏鍎欓柛姘婢х娀鎳楅懞銉︾闁?
+            "type": "info_only",
             "risk": "high",
         },
-        # 闁冲厜鍋撻柍鍏夊亾 DNS Cache闁挎稒宀搁埀顒佷亢缁诲啴宕ㄩ幋鎺撳Б闁告帡鏀遍弻?闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾
+
         {
             "id": "dns_cache",
             "name_zh": "DNS Cache",
@@ -473,7 +469,7 @@ def _privacy_targets() -> list[dict]:
             "command": ["ipconfig", "/flushdns"],
             "risk": "low",
         },
-        # 闁冲厜鍋撻柍鍏夊亾 CryptnetUrlCache闁挎稒淇洪惁澶嬬▕?缂佹稒鍎抽幃鏇熺┍閳╁啩绱栫紓鍌涙尭閻?闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾
+
         {
             "id": "cryptnet_cache",
             "name_zh": "Certificate Cache (CryptnetUrlCache)",
@@ -485,7 +481,7 @@ def _privacy_targets() -> list[dict]:
             "extensions": [".dat", ".bin"],
             "risk": "low",
         },
-        # 闁冲厜鍋撻柍鍏夊亾 Windows 閻犲洤锕ラ弻鍥籍閵夈儳绠堕柨娑樻沟racing + Diagnostics闁挎稑顦弨銏ゅ煘閳ь剟鍩為埀顒勫煘閳ь剟鍩為埀顒勫煘閳ь剟鍩為埀顒勫煘閳ь剟鍩為埀顒勫煘閳ь剟鍩為埀顒勫煘閳ь剟鍩為埀顒勫煘閳ь剟鍩為埀顒勫煘閳ь剟鍩為埀顒勫煘閳ь剟鍩為埀顒勫煘閳?
+
         {
             "id": "tracing_logs",
             "name_zh": "Tracing & Diagnostics Logs",
@@ -496,7 +492,7 @@ def _privacy_targets() -> list[dict]:
             "type": "dir",
             "risk": "low",
         },
-        # 闁冲厜鍋撻柍鍏夊亾 Windows Error Reporting闁挎稑婀笶R闁?闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋?
+
         {
             "id": "wer_reports",
             "name_zh": "Windows Error Reports",
@@ -511,7 +507,7 @@ def _privacy_targets() -> list[dict]:
             "type": "dir",
             "risk": "low",
         },
-        # 闁冲厜鍋撻柍鍏夊亾 闁哄啰濮甸弲銉ヮ浖瀹€鍕〃/鐎殿喒鍋撳┑顔碱儓瑜板秹宕￠弴鐐村渐闁瑰綊鏀遍弻鐔奉嚕?闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾
+
         {
             "id": "invalid_shortcuts",
             "name_zh": "Broken Desktop Shortcuts",
@@ -520,7 +516,7 @@ def _privacy_targets() -> list[dict]:
             "type": "special_broken_shortcuts",
             "risk": "low",
         },
-        # 闁冲厜鍋撻柍鍏夊亾 闁搞儳鍋撻悥锝囩磽閹惧磭鎽?(IconCache.db) 闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾
+
         {
             "id": "icon_cache",
             "name_zh": "Icon Cache",
@@ -535,18 +531,15 @@ def _privacy_targets() -> list[dict]:
     ]
 
 
-# 闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾
-# 婵炴挸鎳愰幃?
-# 闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾闁冲厜鍋撻柍鍏夊亾
+
+
+
 
 def clean_privacy(
     item_ids: list[str] | None = None,
     on_progress: ProgressCallback | None = None,
 ) -> dict:
-    """
-    婵炴挸鎳愰幃濠囨⒕閹邦喗銇勯獮搴撳亾?
-    item_ids: 闁圭娲ら悾鎯с€掗崨顖涘€為柛婵堟槀 id闁挎稑顒ne 閻炴稏鍔庨妵姘跺礂閵娾晛鍔ラ柨娑樼墛鐢捇姊?info_only 闁?high 濡炲閰ｅ▍鎾绘晬?
-    """
+    """Clean the selected low-risk privacy entries."""
     targets = [t for t in _privacy_targets() if t.get("id") in _SAFE_PRIVACY_IDS]
     if item_ids is not None:
         allowed = {item_id for item_id in item_ids if item_id in _SAFE_PRIVACY_IDS}
@@ -696,15 +689,13 @@ def _clean_registry(entries: list[dict]) -> dict:
                 continue
             key = winreg.OpenKey(entry["hive"], entry["path"], access=winreg.KEY_ALL_ACCESS)
             if entry["action"] == "clear_values":
-                # 闁哄鐭俊鍥嵁鐠哄搫鐏╅梻鍕╁€栨晶宥夊嫉婢跺ň鍋撶涵椋庣濞ｅ洦绻勯弳鈧梺鎸庢嫳闂婎剛绀?
                 while True:
                     try:
                         name, _, _ = winreg.EnumValue(key, 0)
                         if name.lower() == "mrulist" or name.lower() == "(default)":
-                            # 閻犲搫鐤囩换?MRU 濡炪倕鎼花顓㈠磹閻撳孩瀚插娑欘焾闁?
                             try:
                                 winreg.EnumValue(key, 1)
-                                # 閺夆晜蓱濠€渚€寮撮弶鎴﹀磹绾绀夌紓浣堝懐鏁?
+
                             except OSError:
                                 break
                         winreg.DeleteValue(key, name)
@@ -753,7 +744,6 @@ def _delete_reg_tree(hive: int, path: str) -> None:
     except OSError:
         return
 
-    # 闁稿繐鐗撻埀顒佸笒缂嶅﹪宕氶悩缁樼彑闁圭鍋撻柡鍫濐槸閻℃瑩鏌?
     subkeys = []
     index = 0
     while True:
@@ -770,7 +760,6 @@ def _delete_reg_tree(hive: int, path: str) -> None:
         except OSError:
             pass
 
-    # 闁告帞濞€濞呭酣骞嶉埀顒勫嫉婢跺ň鍋?
     while True:
         try:
             name, _, _ = winreg.EnumValue(key, 0)
@@ -800,7 +789,7 @@ def _clear_subkey_values(hive: int, path: str) -> None:
 
     for subkey_name in subkeys:
         subkey_path = f"{path}\\{subkey_name}"
-        # 婵炴挸鎳愰埞鏍偓娑欏姍閺侇厽绋夌€ｎ剚鐣遍柟纰樺亾闁哄牆顦悺娆撴煥閼垫垿鎯冮崟顐熷亾?
+
         try:
             sub = winreg.OpenKey(hive, subkey_path, access=winreg.KEY_READ)
             inner_subkeys = []

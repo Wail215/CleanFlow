@@ -81,10 +81,10 @@ declare global {
 const CATEGORY_ORDER = ["usage_traces", "browser_residue", "app_residue", "stubborn_cache", "duplicates"] as const;
 const EXECUTABLE_CATEGORIES = new Set(["browser_residue", "duplicates"]);
 const CATEGORY_LABELS: Record<string, { zh: string; en: string; ja: string }> = {
-  usage_traces: { zh: "\u4f7f\u7528\u75d5\u8ff9", en: "Usage Traces", ja: "????" },
+  usage_traces: { zh: "\u4f7f\u7528\u75d5\u8ff9", en: "Usage Traces", ja: "使用履歴" },
   browser_residue: { zh: "\u6d4f\u89c8\u5668\u6df1\u5c42\u6570\u636e", en: "Browser Deep Data", ja: "ブラウザ詳細データ" },
-  app_residue: { zh: "\u8f6f\u4ef6\u6b8b\u7559", en: "App Residue", ja: "?????" },
-  stubborn_cache: { zh: "\u987d\u56fa\u7f13\u5b58", en: "Stubborn Cache", ja: "???????" },
+  app_residue: { zh: "\u8f6f\u4ef6\u6b8b\u7559", en: "App Residue", ja: "アプリの残留データ" },
+  stubborn_cache: { zh: "\u987d\u56fa\u7f13\u5b58", en: "Stubborn Cache", ja: "削除しにくいキャッシュ" },
   duplicates: { zh: "\u91cd\u590d\u6587\u4ef6", en: "Duplicate Files", ja: "重複ファイル" },
 };
 

@@ -93,7 +93,7 @@ def force_remove(name: str, install_path: str = "", on_progress=None) -> dict:
     # 0a. 检测内核驱动保护是否活跃
     kernel_protected = _is_kernel_protected(profile)
     if kernel_protected:
-        emit({"phase": "warning", "message": "检测到内核驱动保护（360主动防御），已注册启动清理任务——重启后将在360加载前自动彻底删除"})
+        emit({"phase": "warning", "message": "检测到仍在运行的保护驱动，已安排重启后继续清理；部分文件可能仍需手动处理。"})
         # 注册启动早期清理任务（在360驱动加载之前执行）
         all_dirs = []
         if install_path:
@@ -420,7 +420,7 @@ def _disable_self_protection(profile: dict, emit) -> None:
             except OSError:
                 pass
 
-    # 2. 驱动服务：直接改注册表 Start=4，重启后彻底不加载
+    # 禁用相关驱动服务，使后续重启不再自动加载。
     #    同时尝试 sc stop（用户态服务可以停，内核驱动会失败但无害）
     for svc in profile.get("protect_services", []):
         # 改注册表 Start=4（disabled）
@@ -456,8 +456,7 @@ def _disable_self_protection(profile: dict, emit) -> None:
     #    必须在杀进程之前做，否则进程可能在被杀前把启动项写回去
     _purge_revival_mechanisms(profile)
 
-    # 4. 用 Task Scheduler 以 SYSTEM 身份杀进程（绕过驱动级自我保护的核心手段）
-    #    SYSTEM 权限高于任何用户态驱动保护，360/腾讯管家拦不住
+    # 通过一次性 SYSTEM 计划任务重试终止进程；驱动保护仍可能阻止操作。
     _kill_via_system_task(profile.get("processes", []))
 
     # 5. PowerShell Stop-Process -Force 补杀（对没有驱动保护的进程够用）
@@ -493,7 +492,7 @@ def _disable_self_protection(profile: dict, emit) -> None:
 
     # 等待进程退出、文件句柄释放
     time.sleep(2.0)
-    emit({"phase": "warning", "message": "已禁用自我保护并终止关联进程（内核驱动将在重启后彻底卸载）"})
+    emit({"phase": "warning", "message": "已尝试禁用自我保护并终止关联进程；驱动状态将在重启后再次检查。"})
 
 
 def _kill_via_system_task(proc_names: list[str]) -> None:
@@ -743,7 +742,7 @@ def _purge_revival_mechanisms(profile: dict) -> None:
     - 计划任务（schtasks /delete）
     - 注册表启动项（Run / RunOnce）
     - 开始菜单启动文件夹中的 .lnk
-    这样即使本次删文件不彻底，重启后软件也不会自动拉起。
+    用于降低残留进程在重启后再次启动的概率。
     """
     # 1. 删计划任务
     tasks = _find_scheduled_tasks("", profile)

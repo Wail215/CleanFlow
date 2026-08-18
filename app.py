@@ -17,7 +17,7 @@ from core import deep_clean, duplicate, privacy, large_files, startup, browser, 
 from core.process_utils import kill_processes
 
 
-# backend 路由模型已废弃（历史遗留），统一使用 None 占位，_validate 会直接透传原始数据
+# 旧路由模型已停用；None 表示直接传递原始参数。
 AppListPageModel = None
 ResiduePreviewModel = None
 CleanupPreviewModel = None
@@ -218,7 +218,7 @@ class Api:
             "ipconfig /flushdns",
             "powercfg /setactive 381b4222-f694-41f0-9685-ff5bb260df2e",
             "defrag c: /u /v /retrim",
-            # del ??????????????
+            # del 仅用于受保护范围内的缓存路径。
         )
         # 展开环境变量后再做白名单校验，防止路径已展开时匹配失败
         cmd_expanded = os.path.expandvars(cmd)
@@ -703,7 +703,7 @@ class Api:
     # ── Large Files ─────────────────────────────────────────────────────────
 
     def scan_large_files_async(self, roots, min_size, cb):
-        """扫描大文件（免费可扫描查看，删除需专业版）"""
+        """扫描并返回大文件列表。"""
         def run():
             try:
                 def on_progress(data):
@@ -746,7 +746,7 @@ class Api:
     # ── Startup Manager ─────────────────────────────────────────────────────
 
     def scan_startup_items(self):
-        """扫描启动项（免费可查看，禁用需付费）"""
+        """扫描 Windows 启动项。"""
         return startup.scan_startup_items()
 
     def disable_startup_item(self, item):

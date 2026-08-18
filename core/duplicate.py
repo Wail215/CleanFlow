@@ -1,4 +1,4 @@
-"""重复文件查找模块 - 付费功能"""
+"""重复文件查找。"""
 from __future__ import annotations
 
 import hashlib

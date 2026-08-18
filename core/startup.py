@@ -1,4 +1,4 @@
-"""启动项和计划任务管理模块 - 付费功能"""
+"""启动项和计划任务管理。"""
 from __future__ import annotations
 
 import os

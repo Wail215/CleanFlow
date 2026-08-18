@@ -1208,7 +1208,13 @@ def _is_internal_component(name: str, install_path: str = "", uninstall_cmd: str
     )):
         return True
 
-    if pub in {'tencent', '????????????', '????(??)????', 'beijing kingsoft office software, inc.'}:
+    if pub in {
+        'tencent',
+        'tencent technology (shenzhen) company limited',
+        '腾讯科技（深圳）有限公司',
+        '腾讯科技(深圳)有限公司',
+        'beijing kingsoft office software, inc.',
+    }:
         if any(token in nl for token in ('share', 'context', 'shell', 'helper', 'plugin', 'extension')):
             return True
 
@@ -1545,12 +1551,7 @@ def _dir_size(path: str) -> int:
 
 
 def measure_app_size(name: str, install_path: str) -> dict:
-    """
-    ??????????????
-    1. ??? install_path?????????
-    2. install_path ?????????????????????
-    3. ???????????????? EstimatedSize
-    """
+    """Resolve an app's install directory and measure its files."""
     resolved_path = install_path
     entry = _find_registered_app(name, install_path, "")
     if entry:

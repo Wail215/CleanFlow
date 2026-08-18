@@ -1,4 +1,4 @@
-"""大文件智能分析模块 - 付费功能"""
+"""大文件扫描与磁盘占用统计。"""
 from __future__ import annotations
 
 import os

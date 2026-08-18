@@ -1,6 +1,6 @@
 ﻿# CleanFlow
 
-CleanFlow is an open-source Windows 10/11 desktop cleanup and uninstall utility. It does not depend on a remote service; scanning and cleanup run locally.
+CleanFlow is a Windows 10/11 cleanup tool for temporary files, disk usage, installed apps, and startup items. Scans and cleanup run locally.
 
 ## Core capabilities
 
@@ -19,7 +19,7 @@ Requirements:
 - Node.js 18+
 
 ```powershell
-git clone https://github.com/CleanFlow-app/CleanFlow.git
+git clone https://github.com/Wail215/CleanFlow.git
 cd CleanFlow
 
 python -m venv .venv
